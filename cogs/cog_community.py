@@ -58,7 +58,7 @@ class CommunityCog(commands.Cog):
                 if discord.utils.get(ctx.guild.text_channels, name=name) is None:
                     ch = await ctx.guild.create_text_channel(name, category=category, reason="Installation SHIBUYA")
                     created.append(ch.mention)
-        embed = discord.Embed(title="🌸 SHIBUYA • Espace communautaire", description="La structure communautaire est prête.", color=EMBED_COLOR)
+        embed = discord.Embed(title="🌸 Lovely • Espace communautaire", description="La structure communautaire est prête.", color=EMBED_COLOR)
         embed.add_field(name="Salons créés", value="\n".join(created) if created else "Tous les salons existaient déjà.", inline=False)
         await ctx.send(embed=embed)
 
@@ -71,7 +71,7 @@ class CommunityCog(commands.Cog):
         if channel is None:
             return await ctx.send(f"❌ Salon `{RULES_CHANNEL_NAME}` introuvable. Lance d'abord `+setupcommu`.")
         embed = discord.Embed(
-            title="🌸 SHIBUYA — Règlement",
+            title="🌸 Lovely — Règlement",
             description=(
                 "**01 · Respect**\nRespecte chaque membre. Aucune insulte, intimidation ou discrimination.\n\n"
                 "**02 · Discussions**\nPas de spam, flood, publicité ou contenu inapproprié.\n\n"
@@ -106,7 +106,7 @@ class CommunityCog(commands.Cog):
     async def serveur(self, ctx):
         """Affiche les informations du serveur."""
         g = ctx.guild
-        embed = discord.Embed(title="🌸 SHIBUYA — La communauté", description=g.description or "Un espace pour discuter, partager et rencontrer du monde.", color=EMBED_COLOR)
+        embed = discord.Embed(title="🌸 Lovely — La communauté", description=g.description or "Un espace pour discuter, partager et rencontrer du monde.", color=EMBED_COLOR)
         embed.add_field(name="👥 Membres", value=str(g.member_count), inline=True)
         embed.add_field(name="📅 Créé le", value=discord.utils.format_dt(g.created_at, style="D"), inline=True)
         embed.add_field(name="💬 Salons", value=str(len(g.text_channels)), inline=True)

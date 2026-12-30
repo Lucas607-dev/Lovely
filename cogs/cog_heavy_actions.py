@@ -17,7 +17,7 @@ class HeavyActionsCog(commands.Cog):
     # +ban @membre raison — COOLDOWN 2h
     # ============================
     @commands.command()
-    @commands.cooldown(1, 7200, commands.BucketType.guild)
+    @commands.cooldown(1, 30, commands.BucketType.guild)
     @has_perm(8)
     async def ban(self, ctx, member: discord.Member, *, reason: str):
 
@@ -41,7 +41,7 @@ class HeavyActionsCog(commands.Cog):
     # +bl @membre raison — COOLDOWN 4h
     # ============================
     @commands.command()
-    @commands.cooldown(1, 3600, commands.BucketType.guild)
+    @commands.cooldown(1, 30, commands.BucketType.guild)
     @has_perm(9)
     async def bl(self, ctx, member: discord.Member, *, reason: str):
 
